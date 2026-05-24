@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donation Network - Save Lives</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Leaflet CSS for maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600 blood-drop" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="index.html" class="text-blue-600 font-semibold">Home</a>
+          <a href="blood-banks.html" class="text-gray-600 hover:text-blue-600">Blood Banks</a>
+          <a href="requests.html" class="text-gray-600 hover:text-blue-600">Requests</a>
+          <a href="events.html" class="text-gray-600 hover:text-blue-600">Events</a>
+          <a href="login.html" class="px-4 py-2 text-blue-600 border-2 border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition">Login</a>
+          <a href="register.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Register</a>
+        </div>
+        
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="index.html" class="block py-2 text-blue-600 font-semibold">Home</a>
+        <a href="blood-banks.html" class="block py-2 text-gray-600">Blood Banks</a>
+        <a href="requests.html" class="block py-2 text-gray-600">Requests</a>
+        <a href="events.html" class="block py-2 text-gray-600">Events</a>
+        <a href="login.html" class="block py-2 text-blue-600">Login</a>
+        <a href="register.html" class="block py-2 text-blue-600">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        Save Lives - Donate Blood
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-blue-100">
+        Join our network of lifesavers. Find blood banks, make requests, and save lives in your community.
+      </p>
+      <div class="flex flex-col md:flex-row justify-center gap-4">
+        <a href="register.html" class="px-8 py-4 bg-white text-blue-600 rounded-lg font-bold text-lg hover:bg-gray-100 transition shadow-lg">
+          Get Started Now
+        </a>
+        <a href="blood-banks.html" class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg font-bold text-lg hover:bg-white hover:text-blue-600 transition">
+          Find Blood Banks
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="stats-gradient text-white p-6 rounded-lg text-center">
+          <div class="text-4xl font-bold mb-2">1000+</div>
+          <div class="text-blue-100">Lives Saved</div>
+        </div>
+        <div class="stats-gradient text-white p-6 rounded-lg text-center">
+          <div class="text-4xl font-bold mb-2">500+</div>
+          <div class="text-blue-100">Active Donors</div>
+        </div>
+        <div class="stats-gradient text-white p-6 rounded-lg text-center">
+          <div class="text-4xl font-bold mb-2">50+</div>
+          <div class="text-blue-100">Blood Banks</div>
+        </div>
+        <div class="stats-gradient text-white p-6 rounded-lg text-center">
+          <div class="text-4xl font-bold mb-2">24/7</div>
+          <div class="text-blue-100">Emergency Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Why Choose BloodNet?</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-gray-800">Find Nearby Blood Banks</h3>
+          <p class="text-gray-600">Locate blood banks and donation centers near you with real-time inventory information.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+          <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-gray-800">Emergency Requests</h3>
+          <p class="text-gray-600">Post urgent blood requests and get help from donors in your area immediately.</p>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-gray-800">Donation Events</h3>
+          <p class="text-gray-600">Join blood donation camps and events in your community to save lives together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blood Types Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Blood Types</h2>
+      <p class="text-center text-gray-600 mb-12">Know your blood type and help save lives</p>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-6 bg-red-50 rounded-lg text-center border-2 border-red-200">
+          <div class="text-3xl font-bold text-red-600 mb-2">A+</div>
+          <div class="text-sm text-gray-600">34% of population</div>
+        </div>
+        <div class="p-6 bg-red-50 rounded-lg text-center border-2 border-red-200">
+          <div class="text-3xl font-bold text-red-600 mb-2">O+</div>
+          <div class="text-sm text-gray-600">37% of population</div>
+        </div>
+        <div class="p-6 bg-blue-50 rounded-lg text-center border-2 border-blue-200">
+          <div class="text-3xl font-bold text-blue-600 mb-2">B+</div>
+          <div class="text-sm text-gray-600">9% of population</div>
+        </div>
+        <div class="p-6 bg-purple-50 rounded-lg text-center border-2 border-purple-200">
+          <div class="text-3xl font-bold text-purple-600 mb-2">AB+</div>
+          <div class="text-sm text-gray-600">3% of population</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="hero-gradient text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-4">Ready to Make a Difference?</h2>
+      <p class="text-xl mb-8 text-blue-100">Join thousands of donors saving lives every day</p>
+      <a href="register.html" class="inline-block px-8 py-4 bg-white text-blue-600 rounded-lg font-bold text-lg hover:bg-gray-100 transition shadow-lg">
+        Register as Donor
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">BloodNet</h3>
+          <p class="text-gray-400">Connecting donors with those in need. Save lives, donate blood.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="blood-banks.html" class="hover:text-white">Blood Banks</a></li>
+            <li><a href="requests.html" class="hover:text-white">Requests</a></li>
+            <li><a href="events.html" class="hover:text-white">Events</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-4">Contact</h3>
+          <p class="text-gray-400">Email: info@bloodnet.com</p>
+          <p class="text-gray-400">Phone: 1-800-BLOOD-NET</p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2026 Blood Donation Network. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Banks - BloodNet</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation (Same as dashboard.html) -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="dashboard.html" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+          <a href="blood-banks.html" class="text-blue-600 font-semibold">Blood Banks</a>
+          <a href="requests.html" class="text-gray-600 hover:text-blue-600">Requests</a>
+          <a href="events.html" class="text-gray-600 hover:text-blue-600">Events</a>
+          <a href="profile.html" class="text-gray-600 hover:text-blue-600">Profile</a>
+          <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Logout</button>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="dashboard.html" class="block py-2 text-gray-600">Dashboard</a>
+        <a href="blood-banks.html" class="block py-2 text-blue-600 font-semibold">Blood Banks</a>
+        <a href="requests.html" class="block py-2 text-gray-600">Requests</a>
+        <a href="events.html" class="block py-2 text-gray-600">Events</a>
+        <a href="profile.html" class="block py-2 text-gray-600">Profile</a>
+        <button onclick="logout()" class="w-full text-left py-2 text-red-600">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Blood Banks Content -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Blood Banks Near You</h1>
+      <p class="text-gray-600 mt-1">Find donation centers with real-time inventory</p>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Blood Group</label>
+          <select id="bloodGroupFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+            <option value="">All Groups</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Max Distance</label>
+          <select id="distanceFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+            <option value="10000">10 km</option>
+            <option value="25000">25 km</option>
+            <option value="50000" selected>50 km</option>
+            <option value="100000">100 km</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button id="searchBtn" class="w-full px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+            Search Nearby
+          </button>
+        </div>
+        <div class="flex items-end">
+          <button id="useLocationBtn" class="w-full px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition flex items-center justify-center">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            </svg>
+            Use My Location
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-8">
+      <div id="map" class="rounded-lg h-96"></div>
+    </div>
+
+    <!-- Blood Banks List -->
+    <div id="bloodBanksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Banks will be loaded here by JS -->
+      <div class="col-span-full text-center py-8 text-gray-500">Loading blood banks...</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 BloodNet. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/bloodbank.js"></script>
+</body>
+</html>

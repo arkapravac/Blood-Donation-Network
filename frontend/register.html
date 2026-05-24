@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Blood Donation Network</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation (Same as login.html) -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="index.html" class="text-gray-600 hover:text-blue-600">Home</a>
+          <a href="login.html" class="text-gray-600 hover:text-blue-600">Login</a>
+          <a href="register.html" class="text-blue-600 font-semibold">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Registration Form -->
+  <div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow-lg">
+      <div>
+        <h2 class="text-center text-3xl font-bold text-gray-900">Create Account</h2>
+        <p class="mt-2 text-center text-gray-600">Join us and save lives</p>
+      </div>
+      
+      <form id="registerForm" class="mt-8 space-y-6">
+        <div class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+            <input id="name" name="name" type="text" required 
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus"
+              placeholder="John Doe">
+          </div>
+          
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+            <input id="email" name="email" type="email" required 
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus"
+              placeholder="you@example.com">
+          </div>
+          
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+            <input id="phone" name="phone" type="tel" required 
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus"
+              placeholder="+1234567890">
+          </div>
+          
+          <div>
+            <label for="bloodGroup" class="block text-sm font-medium text-gray-700">Blood Group</label>
+            <select id="bloodGroup" name="bloodGroup" required 
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus">
+              <option value="">Select Blood Type</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          
+          <div>
+            <label for="role" class="block text-sm font-medium text-gray-700">I am a</label>
+            <select id="role" name="role" required 
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus">
+              <option value="donor">Blood Donor</option>
+              <option value="hospital">Hospital/Blood Bank</option>
+            </select>
+          </div>
+          
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+            <input id="password" name="password" type="password" required minlength="6"
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus"
+              placeholder="••••••••">
+          </div>
+          
+          <div>
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" required minlength="6"
+              class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg input-focus"
+              placeholder="••••••••">
+          </div>
+        </div>
+
+        <button type="submit" id="registerBtn"
+          class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+          Create Account
+        </button>
+      </form>
+
+      <div class="text-center">
+        <p class="text-gray-600">
+          Already have an account? 
+          <a href="login.html" class="text-blue-600 hover:text-blue-500 font-semibold">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

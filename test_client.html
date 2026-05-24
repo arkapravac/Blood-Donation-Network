@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Blood Donor Viewer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        #status { font-weight: bold; padding: 5px 10px; border-radius: 5px; color: white; }
+        .disconnected { background-color: gray; }
+        .connected { background-color: green; }
+        
+        .log-box { 
+            border: 2px solid #ddd; 
+            padding: 10px; 
+            height: 300px; 
+            overflow-y: scroll; 
+            background-color: #f9f9f9; 
+            margin-top: 10px;
+        }
+        .log-entry { padding: 5px; border-bottom: 1px solid #eee; }
+        .critical { color: red; font-weight: bold; background-color: #ffcccc; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Real-Time Emergency Monitor</h2>
+        <span id="status" class="disconnected">Disconnected</span>
+    </div>
+    
+    <p>This screen watches for live blood bank updates.</p>
+
+    <button onclick="sendTestRequest()" style="padding: 10px 20px; cursor: pointer;">
+         Simulate Incoming Request (Trigger Alert)
+    </button>
+
+    <h3>Live Event Log:</h3>
+    <div class="log-box" id="logBox">
+        <div class="log-entry">Waiting for connection...</div>
+    </div>
+
+    <script>
+        const socket = io('http://localhost:3000');
+
+        const statusSpan = document.getElementById('status');
+        const logBox = document.getElementById('logBox');
+
+        function addLog(message, critical=false) {
+            const div = document.createElement('div');
+            div.className = 'log-entry' + (critical ? ' critical' : '');
+            div.innerHTML = `<b>${new Date().toLocaleTimeString()}</b>: ${message}`;
+            logBox.prepend(div); // Add new message to top
+        }
+
+        socket.on('connect', () => {
+            statusSpan.innerText = "Connected";
+            statusSpan.classList.replace("disconnected", "connected");
+            addLog("System Online. Watching for donors...");
+        });
+
+        socket.on('disconnect', () => {
+            statusSpan.innerText = "Disconnected";
+            statusSpan.classList.replace("connected", "disconnected");
+            addLog("Connection lost.");
+        });
+
+        socket.on('new-blood-alert', (data) => {
+            addLog(` ${data.message} - Location: ${data.bankName}`, true);
+          
+        });
+
+        function sendTestRequest() {
+            fetch('http://localhost:3000/add-sample-bank')
+                .then(res => res.json())
+                .then(data => {
+                    addLog("Manual Trigger Sent: " + data.message);
+                })
+                .catch(err => addLog("Error sending request: " + err));
+        }
+    </script>
+</body>
+</html>

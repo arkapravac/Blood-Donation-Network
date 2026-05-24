@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - BloodNet</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="dashboard.html" class="text-blue-600 font-semibold">Dashboard</a>
+          <a href="blood-banks.html" class="text-gray-600 hover:text-blue-600">Blood Banks</a>
+          <a href="requests.html" class="text-gray-600 hover:text-blue-600">Requests</a>
+          <a href="events.html" class="text-gray-600 hover:text-blue-600">Events</a>
+          <a href="profile.html" class="text-gray-600 hover:text-blue-600">Profile</a>
+          <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Logout</button>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="dashboard.html" class="block py-2 text-blue-600 font-semibold">Dashboard</a>
+        <a href="blood-banks.html" class="block py-2 text-gray-600">Blood Banks</a>
+        <a href="requests.html" class="block py-2 text-gray-600">Requests</a>
+        <a href="events.html" class="block py-2 text-gray-600">Events</a>
+        <a href="profile.html" class="block py-2 text-gray-600">Profile</a>
+        <button onclick="logout()" class="w-full text-left py-2 text-red-600">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Welcome Section -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Welcome, <span id="userName">User</span>! 👋</h1>
+      <p class="text-gray-600 mt-1">Here's what's happening in your area</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+        <div class="flex items-center">
+          <div class="p-3 bg-red-100 rounded-full">
+            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm text-gray-500">Nearby Blood Banks</p>
+            <p class="text-2xl font-bold text-gray-900" id="nearbyBanksCount">-</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+        <div class="flex items-center">
+          <div class="p-3 bg-orange-100 rounded-full">
+            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm text-gray-500">Urgent Requests</p>
+            <p class="text-2xl font-bold text-gray-900" id="urgentRequestsCount">-</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+        <div class="flex items-center">
+          <div class="p-3 bg-green-100 rounded-full">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm text-gray-500">Upcoming Events</p>
+            <p class="text-2xl font-bold text-gray-900" id="upcomingEventsCount">-</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+        <div class="flex items-center">
+          <div class="p-3 bg-blue-100 rounded-full">
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm text-gray-500">Your Donations</p>
+            <p class="text-2xl font-bold text-gray-900" id="userDonationsCount">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="requests.html?action=new" class="p-6 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-lg card-hover flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg">Request Blood</h3>
+            <p class="text-red-100 text-sm">Post an urgent blood request</p>
+          </div>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+        
+        <a href="blood-banks.html" class="p-6 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg card-hover flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg">Find Blood Banks</h3>
+            <p class="text-blue-100 text-sm">Locate nearby donation centers</p>
+          </div>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+        
+        <a href="events.html" class="p-6 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg card-hover flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg">Join Events</h3>
+            <p class="text-green-100 text-sm">Register for donation camps</p>
+          </div>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-4">Nearby Blood Banks</h2>
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <div id="map" class="rounded-lg"></div>
+        <div class="mt-4 flex justify-end">
+          <a href="blood-banks.html" class="text-blue-600 hover:text-blue-700 font-medium">View all blood banks →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Requests -->
+    <div>
+      <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Urgent Requests</h2>
+      <div id="urgentRequestsList" class="space-y-4">
+        <!-- Requests will be loaded here by JS -->
+        <div class="text-center py-8 text-gray-500">Loading requests...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 BloodNet. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/bloodbank.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

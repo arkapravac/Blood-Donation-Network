@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation Events - BloodNet</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation (Same as above) -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="dashboard.html" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+          <a href="blood-banks.html" class="text-gray-600 hover:text-blue-600">Blood Banks</a>
+          <a href="requests.html" class="text-gray-600 hover:text-blue-600">Requests</a>
+          <a href="events.html" class="text-blue-600 font-semibold">Events</a>
+          <a href="profile.html" class="text-gray-600 hover:text-blue-600">Profile</a>
+          <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Logout</button>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="dashboard.html" class="block py-2 text-gray-600">Dashboard</a>
+        <a href="blood-banks.html" class="block py-2 text-gray-600">Blood Banks</a>
+        <a href="requests.html" class="block py-2 text-gray-600">Requests</a>
+        <a href="events.html" class="block py-2 text-blue-600 font-semibold">Events</a>
+        <a href="profile.html" class="block py-2 text-gray-600">Profile</a>
+        <button onclick="logout()" class="w-full text-left py-2 text-red-600">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Events Content -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Donation Events</h1>
+      <p class="text-gray-600 mt-1">Join blood donation camps and save lives together</p>
+    </div>
+
+    <!-- Search -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-8">
+      <div class="flex flex-wrap gap-4">
+        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg input-focus">
+          <option value="upcoming">Upcoming</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="">All Events</option>
+        </select>
+        <button id="searchNearbyBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          </svg>
+          Events Near Me
+        </button>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-8">
+      <div id="map" class="rounded-lg h-96"></div>
+    </div>
+
+    <!-- Events Grid -->
+    <div id="eventsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Events will be loaded here by JS -->
+      <div class="col-span-full text-center py-8 text-gray-500">Loading events...</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 BloodNet. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Requests - BloodNet</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation (Same as above) -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="dashboard.html" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+          <a href="blood-banks.html" class="text-gray-600 hover:text-blue-600">Blood Banks</a>
+          <a href="requests.html" class="text-blue-600 font-semibold">Requests</a>
+          <a href="events.html" class="text-gray-600 hover:text-blue-600">Events</a>
+          <a href="profile.html" class="text-gray-600 hover:text-blue-600">Profile</a>
+          <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Logout</button>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="dashboard.html" class="block py-2 text-gray-600">Dashboard</a>
+        <a href="blood-banks.html" class="block py-2 text-gray-600">Blood Banks</a>
+        <a href="requests.html" class="block py-2 text-blue-600 font-semibold">Requests</a>
+        <a href="events.html" class="block py-2 text-gray-600">Events</a>
+        <a href="profile.html" class="block py-2 text-gray-600">Profile</a>
+        <button onclick="logout()" class="w-full text-left py-2 text-red-600">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Requests Content -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8 flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Blood Requests</h1>
+        <p class="text-gray-600 mt-1">Help those in need - view and respond to urgent requests</p>
+      </div>
+      <button id="newRequestBtn" class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        New Request
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-8">
+      <div class="flex flex-wrap gap-4">
+        <select id="urgencyFilter" class="px-4 py-2 border border-gray-300 rounded-lg input-focus">
+          <option value="">All Urgency</option>
+          <option value="critical">🔴 Critical</option>
+          <option value="urgent">🟠 Urgent</option>
+          <option value="normal">🔵 Normal</option>
+        </select>
+        <select id="bloodGroupFilter" class="px-4 py-2 border border-gray-300 rounded-lg input-focus">
+          <option value="">All Blood Groups</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg input-focus">
+          <option value="pending">Pending</option>
+          <option value="in-progress">In Progress</option>
+          <option value="fulfilled">Fulfilled</option>
+          <option value="">All Status</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Requests List -->
+    <div id="requestsList" class="space-y-4">
+      <!-- Requests will be loaded here by JS -->
+      <div class="text-center py-8 text-gray-500">Loading requests...</div>
+    </div>
+  </main>
+
+  <!-- New Request Modal -->
+  <div id="requestModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-screen overflow-y-auto">
+      <div class="p-6 border-b">
+        <h3 class="text-xl font-bold text-gray-900">Create Blood Request</h3>
+      </div>
+      <form id="requestForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Patient Name *</label>
+          <input type="text" id="patientName" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Blood Group *</label>
+            <select id="bloodGroup" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+              <option value="">Select</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Units Needed *</label>
+            <input type="number" id="units" min="1" max="10" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Urgency Level *</label>
+          <select id="urgency" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+            <option value="normal">🔵 Normal</option>
+            <option value="urgent">🟠 Urgent</option>
+            <option value="critical">🔴 Critical</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Contact Phone *</label>
+          <input type="tel" id="contactPhone" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Hospital/Location Address *</label>
+          <textarea id="location" rows="2" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Reason/Medical Details</label>
+          <textarea id="reason" rows="3" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus"></textarea>
+        </div>
+        <div class="flex justify-end gap-3 pt-4">
+          <button type="button" id="cancelRequestBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 BloodNet. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

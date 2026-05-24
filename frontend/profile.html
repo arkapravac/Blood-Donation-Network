@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - BloodNet</title>
+  <link rel="stylesheet" href="css/output.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation (Same as above) -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-xl font-bold text-gray-800">BloodNet</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="dashboard.html" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+          <a href="blood-banks.html" class="text-gray-600 hover:text-blue-600">Blood Banks</a>
+          <a href="requests.html" class="text-gray-600 hover:text-blue-600">Requests</a>
+          <a href="events.html" class="text-gray-600 hover:text-blue-600">Events</a>
+          <a href="profile.html" class="text-blue-600 font-semibold">Profile</a>
+          <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Logout</button>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-2 space-y-2">
+        <a href="dashboard.html" class="block py-2 text-gray-600">Dashboard</a>
+        <a href="blood-banks.html" class="block py-2 text-gray-600">Blood Banks</a>
+        <a href="requests.html" class="block py-2 text-gray-600">Requests</a>
+        <a href="events.html" class="block py-2 text-gray-600">Events</a>
+        <a href="profile.html" class="block py-2 text-blue-600 font-semibold">Profile</a>
+        <button onclick="logout()" class="w-full text-left py-2 text-red-600">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">My Profile</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Profile Card -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <div class="text-center">
+            <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span id="profileInitial" class="text-3xl font-bold text-blue-600">U</span>
+            </div>
+            <h2 id="profileName" class="text-xl font-bold text-gray-900">Loading...</h2>
+            <p id="profileEmail" class="text-gray-500">Loading...</p>
+            <span id="profileRole" class="inline-block mt-2 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">Loading...</span>
+          </div>
+          
+          <div class="mt-6 pt-6 border-t">
+            <div class="flex justify-between py-2">
+              <span class="text-gray-500">Blood Group</span>
+              <span id="profileBloodGroup" class="font-medium">-</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="text-gray-500">Phone</span>
+              <span id="profilePhone" class="font-medium">-</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="text-gray-500">Donations Made</span>
+              <span id="profileDonations" class="font-medium">0</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="text-gray-500">Member Since</span>
+              <span id="profileJoined" class="font-medium">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Update Profile</h3>
+          <form id="profileForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Full Name</label>
+                <input type="text" id="editName" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="editEmail" disabled class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Phone</label>
+                <input type="tel" id="editPhone" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Blood Group</label>
+                <select id="editBloodGroup" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus">
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Address</label>
+              <textarea id="editAddress" rows="2" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg input-focus"></textarea>
+            </div>
+            <div class="flex justify-end gap-3 pt-4">
+              <button type="button" onclick="loadProfile()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
+              <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Save Changes</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Activity History -->
+        <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Recent Activity</h3>
+          <div id="activityList" class="space-y-3">
+            <div class="text-center py-4 text-gray-500">No recent activity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 BloodNet. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Load profile on page load
+    document.addEventListener('DOMContentLoaded', loadProfile);
+
+    async function loadProfile() {
+      try {
+        const user = await API.get(API_CONFIG.ENDPOINTS.PROFILE);
+        
+        // Update profile display
+        document.getElementById('profileName').textContent = user.name;
+        document.getElementById('profileEmail').textContent = user.email;
+        document.getElementById('profileRole').textContent = user.role;
+        document.getElementById('profileBloodGroup').textContent = user.bloodGroup || 'N/A';
+        document.getElementById('profilePhone').textContent = user.phone;
+        document.getElementById('profileDonations').textContent = user.donationsMade || 0;
+        document.getElementById('profileJoined').textContent = Utils.formatDate(user.createdAt);
+        document.getElementById('profileInitial').textContent = user.name.charAt(0).toUpperCase();
+        
+        // Fill form fields
+        document.getElementById('editName').value = user.name;
+        document.getElementById('editEmail').value = user.email;
+        document.getElementById('editPhone').value = user.phone;
+        document.getElementById('editBloodGroup').value = user.bloodGroup || '';
+        document.getElementById('editAddress').value = user.address || '';
+        
+      } catch (error) {
+        Utils.showAlert('Failed to load profile', 'error');
+      }
+    }
+
+    // Handle profile form submission
+    document.getElementById('profileForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = Utils.showLoading(submitBtn);
+      
+      try {
+        await API.patch(API_CONFIG.ENDPOINTS.PROFILE, {
+          name: document.getElementById('editName').value,
+          phone: document.getElementById('editPhone').value,
+          bloodGroup: document.getElementById('editBloodGroup').value,
+          address: document.getElementById('editAddress').value
+        });
+        
+        Utils.showAlert('Profile updated successfully!', 'success');
+        loadProfile(); // Refresh display
+        
+      } catch (error) {
+        Utils.showAlert(error.message || 'Update failed', 'error');
+      } finally {
+        Utils.hideLoading(submitBtn, originalText);
+      }
+    });
+  </script>
+</body>
+</html>
